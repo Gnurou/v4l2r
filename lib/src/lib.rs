@@ -341,13 +341,13 @@ impl TryFrom<bindings::v4l2_format> for Format {
                 }
 
                 let mut plane_fmt = Vec::new();
-                for i in 0..pix_mp.num_planes as usize {
+                (0..pix_mp.num_planes as usize).for_each(|i| {
                     let plane = &pix_mp.plane_fmt[i];
                     plane_fmt.push(PlaneLayout {
                         sizeimage: plane.sizeimage,
                         bytesperline: plane.bytesperline,
                     });
-                }
+                });
 
                 Ok(Format {
                     width: pix_mp.width,

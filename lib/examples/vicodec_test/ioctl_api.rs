@@ -83,7 +83,7 @@ pub fn run<F: FnMut(&[u8])>(
         .map(|f| (f.pixelformat, f))
         .collect::<BTreeMap<_, _>>();
     println!("Output formats:");
-    for (_, fmtdesc) in out_formats.iter() {
+    for fmtdesc in out_formats.values() {
         println!("\t{}", fmtdesc);
     }
 
@@ -92,7 +92,7 @@ pub fn run<F: FnMut(&[u8])>(
         .map(|f| (f.pixelformat, f))
         .collect::<BTreeMap<_, _>>();
     println!("Capture formats:");
-    for (_, fmtdesc) in cap_formats.iter() {
+    for fmtdesc in cap_formats.values() {
         println!("\t{}", fmtdesc);
     }
 

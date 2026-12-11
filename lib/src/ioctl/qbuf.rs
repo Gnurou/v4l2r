@@ -135,7 +135,7 @@ impl<H: PlaneHandle> From<QBuffer<H>> for UncheckedV4l2Buffer {
         }
         if let Some(planes) = &mut v4l2_buf.1 {
             v4l2_buf.0.length = qbuf.planes.len() as u32;
-            for (dst_plane, src_plane) in planes.iter_mut().zip(qbuf.planes.into_iter()) {
+            for (dst_plane, src_plane) in planes.iter_mut().zip(qbuf.planes) {
                 *dst_plane = src_plane.0;
             }
         } else {
